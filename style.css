@@ -1,0 +1,248 @@
+/* ----------------------------------------
+   RESET
+---------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----------------------------------------
+   BASE
+---------------------------------------- */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #111;
+  background: #fff;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+a {
+  color: #111;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #8b0000;
+}
+
+/* ----------------------------------------
+   HEADER
+---------------------------------------- */
+header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.subhead {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  margin-top: 8px;
+}
+
+/* ----------------------------------------
+   CONTROLS BAR
+---------------------------------------- */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sort-label {
+  font-size: 12px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.12em;
+  color: #888;
+  margin-right: 8px;
+}
+
+.sort-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #888;
+  padding: 4px 10px;
+  text-transform: uppercase;
+}
+
+.sort-btn:hover {
+  color: #111;
+}
+
+.sort-btn.active {
+  color: #111;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.count {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #888;
+  font-family: Georgia, serif;
+}
+
+.x-link {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #111;
+  font-family: Georgia, serif;
+  text-transform: uppercase;
+}
+
+.x-link:hover {
+  color: #8b0000;
+}
+
+/* ----------------------------------------
+   CARD GRID
+---------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 740px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ----------------------------------------
+   CARD
+---------------------------------------- */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: #111;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: Georgia, serif;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.card-tag.free {
+  background: #f0f0f0;
+  color: #444;
+}
+
+.card-tag.paid {
+  background: #111;
+  color: #fff;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-btn {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: Georgia, serif;
+  color: #111;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  width: fit-content;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.card-btn:hover {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ----------------------------------------
+   FOOTER
+---------------------------------------- */
+footer {
+  margin-top: 64px;
+  border-top: 1px solid #ccc;
+  padding-top: 24px;
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+}
+
+footer a {
+  color: #888;
+}
+
+footer a:hover {
+  color: #8b0000;
+}

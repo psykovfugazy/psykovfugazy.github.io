@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUR BRAND NAME</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>YOUR BRAND NAME</h1>
+    <p class="subhead">THE LIBRARY</p>
+  </header>
+
+  <div class="controls">
+    <div class="sort">
+      <span class="sort-label">SORT BY:</span>
+      <button class="sort-btn active" data-filter="all">ALL</button>
+      <button class="sort-btn" data-filter="free">FREE</button>
+      <button class="sort-btn" data-filter="paid">PAID</button>
+    </div>
+    <div class="meta">
+      <span class="count" id="count">8 GUIDES</span>
+      <a href="https://x.com/YOURHANDLE" target="_blank" class="x-link">@YOURHANDLE &#8599;</a>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <div class="card" data-type="free">
+      <div class="card-tag free">FREE</div>
+      <div class="card-title">What Needs to Be Done</div>
+      <div class="card-desc">Five lessons on manhood from Joey Diaz. Unpolished. Direct. Worth reading twice.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Download &rarr;</a>
+    </div>
+
+    <div class="card" data-type="free">
+      <div class="card-tag free">FREE</div>
+      <div class="card-title">Free Guide 2</div>
+      <div class="card-desc">Short description of what this is and why a man should read it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Download &rarr;</a>
+    </div>
+
+    <div class="card" data-type="free">
+      <div class="card-tag free">FREE</div>
+      <div class="card-title">Free Guide 3</div>
+      <div class="card-desc">Short description of what this is and why a man should read it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Download &rarr;</a>
+    </div>
+
+    <div class="card" data-type="free">
+      <div class="card-tag free">FREE</div>
+      <div class="card-title">Free Guide 4</div>
+      <div class="card-desc">Short description of what this is and why a man should read it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Download &rarr;</a>
+    </div>
+
+    <div class="card" data-type="free">
+      <div class="card-tag free">FREE</div>
+      <div class="card-title">Free Guide 5</div>
+      <div class="card-desc">Short description of what this is and why a man should read it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Download &rarr;</a>
+    </div>
+
+    <div class="card" data-type="paid">
+      <div class="card-tag paid">$7</div>
+      <div class="card-title">Paid Guide 1</div>
+      <div class="card-desc">Short description of what this is and what a man gets out of it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Get it &rarr;</a>
+    </div>
+
+    <div class="card" data-type="paid">
+      <div class="card-tag paid">$5</div>
+      <div class="card-title">Paid Guide 2</div>
+      <div class="card-desc">Short description of what this is and what a man gets out of it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Get it &rarr;</a>
+    </div>
+
+    <div class="card" data-type="paid">
+      <div class="card-tag paid">$10</div>
+      <div class="card-title">Paid Guide 3</div>
+      <div class="card-desc">Short description of what this is and what a man gets out of it.</div>
+      <a href="YOUR_GUMROAD_LINK" class="card-btn" target="_blank">Get it &rarr;</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>YOUR BRAND NAME &mdash; <a href="https://x.com/YOURHANDLE" target="_blank">@YOURHANDLE</a></p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.sort-btn');
+    const cards = document.querySelectorAll('.card');
+    const count = document.getElementById('count');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visible = 0;
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.type === filter;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+        const label = filter === 'free' ? 'FREE GUIDES' : filter === 'paid' ? 'PAID GUIDES' : 'GUIDES';
+        count.textContent = visible + ' ' + label;
+      });
+    });
+  </script>
+
+</body>
+</html>
